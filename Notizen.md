@@ -2,7 +2,7 @@
 python -m pip install PAKETNAME
 
 * Kleines Python Script
-`import sys
+`import sys`
 import os
 import re
 #list_of_files = os.listdir('/home/vowa/code/jna/')
