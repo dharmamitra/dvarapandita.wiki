@@ -3,7 +3,7 @@ python -m pip install PAKETNAME
 
 * Kleines Python Script
 
-```
+```python
 import sys
 import os
 import re
