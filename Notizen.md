@@ -2,7 +2,9 @@
 python -m pip install PAKETNAME
 
 * Kleines Python Script
-`import sys
+
+```
+import sys
 import os
 import re
 #list_of_files = os.listdir('/home/vowa/code/jna/')
@@ -19,4 +21,5 @@ for file_path in list_of_files:
         line = line.replace("|","|\n")
         new_file += line
     with open(file + "_iast","w") as output:
-        output.write(new_file)`
+        output.write(new_file)
+```
