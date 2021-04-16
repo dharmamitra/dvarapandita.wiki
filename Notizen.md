@@ -28,6 +28,7 @@ for file_path in list_of_files:
 # import sys
 import os
 import re
+# https://pypi.org/project/indic-transliteration/
 from indic_transliteration import sanscript
 from indic_transliteration.sanscript import SchemeMap, SCHEMES, transliterate
 
