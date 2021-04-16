@@ -58,6 +58,5 @@ for filename in os.listdir(directory):
                 # line = re.sub(r'', .........
                 new_file += line
             with open(new_path, "w") as output: 
- #            with open(rename_iast(file_path), "w") as output: 
                 output.write(new_file)
 ```
