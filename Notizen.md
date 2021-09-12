@@ -60,10 +60,42 @@ for filename in os.listdir(directory):
                 new_file += line
             with open(new_path, "w") as output: 
                 output.write(new_file)
+```
+
+
+```python
+
+   # input_lines = list of lines to be processed by sentencepiece.
+    encoded_lines = sp.encode(input_lines, out_type=str) 
+
+    ctime = time.time()
+    
+    translate_output = translator.translate_batch(encoded_lines,max_batch_size=548)
+
+
+    result_lines = {}
+    for line,segment_key in zip(translate_output,segment_keys):
+        line = sp.decode(line[0]['tokens'])
+        if "$" in segment_key:
+            segment_key_real_name = segment_key.split('$')[0]
+            if segment_key_real_name in result_lines:
+                result_lines[segment_key.split('$')[0]] += line
+            else:
+                result_lines[segment_key.split('$')[0]] = line
+        else:
+            result_lines[segment_key] = line 
+
+    result = ""
+    for segment_key in org_text_dict.keys():
+        if segment_key in result_lines:
+            result += segment_key + '\t' + org_text_dict[segment_key] + "\t" + result_lines[segment_key] + "\n"
+
+    with open(filename.replace(".txt",".tsv"),'w') as outfile:
+        outfile.write(result)
+```
 
 # Code to discuss
 
-```
 ```python
 import os
 import re
@@ -137,190 +169,6 @@ def process_filename(filename):
 ```
 
 
-```python
-process_filename("test012.txt")
-```
-
-    0
-    line1
-    line2
-    line3
-    line4
-    line5
-    line6
-    line7
-    line8
-    line9
-    line10
-    line11
-    line12
-    line13
-    line14
-    line15
-    line16
-    subline0
-    subline1
-    line2
-    subline0
-    subline1
-    line2
-    subline0
-    subline1
-    line2
-    subline0
-    subline1
-    line2
-    line3
-    line4
-    line5
-    line6
-    line7
-    line8
-    line9
-    line10
-    line11
-    line12
-    line13
-    line14
-    line15
-    line16
-    line17
-    line18
-    subline0
-    subline1
-    line2
-    line3
-    line4
-    line5
-    line6
-    line7
-    line8
-    line9
-    line10
-    line11
-    line12
-    line13
-    line14
-    line15
-    line16
-    subline0
-    subline1
-
-
-
-
-
-    ({'test012.txt:0': '[61,',
-      'test012.txt:1': '1][kṣaṇabhaṅgādhyāyam]',
-      'test012.txt:2': '[60,',
-      'test012.txt:3': '2][tṛtīyaḥ pādaḥ vyatirekādhikāraḥ]',
-      'test012.txt:4': '',
-      'test012.txt:5': '[60,',
-      'test012.txt:6': '3]nāpy anaikāntikaśaṅkā,',
-      'test012.txt:7': 'sarvopasaṃhāravatyā vyāpteḥ prasādhanāt |',
-      'test012.txt:8': 'nanu viparyaya-bādhakapramāṇa-vaśād vyāpti-siddhiḥ,',
-      'test012.txt:9': 'tasya ca nopanyāsa-vārtā |',
-      'test012.txt:10': 'tat kathaṃ vyāptiḥ prasādhitety ucyate |',
-      'test012.txt:11': 'tad etad upari-pariplivamāna-taralatarabuddhivilasitam |',
-      'test012.txt:12': 'tathā hy uktam etat,',
-      'test012.txt:13': 'kartuḥ sā na kriyā anyadāpi,',
-      'test012.txt:14': 'kiṃ tu parakriyā akriyaiva vā |',
-      'test012.txt:15': "ata eva4 prakāra-dvaye 'pi kṣaṇabhaṅgasya saṅgatir avaśyam bhāvas tan-mātrānubandha iti yāvat tac ca prasādhitam ataḥ sādhyena vyāptaiva sā arthakriyā-śaktir iti |",
-      'test012.txt:16': 'kiṃ tu parakriyā akriyaiva vā |',
-      'test012.txt:17': "ata eva4 prakāra-dvaye 'pi kṣaṇabhaṅgasya saṅgatir avaśyam bhāvas tan-mātrānubandha iti yāvat tac ca prasādhitam ataḥ sādhyena vyāptaiva sā arthakriyā-śaktir iti |[60,"},
-     ['test012.txt:1',
-      'test012.txt:3',
-      'test012.txt:6',
-      'test012.txt:7',
-      'test012.txt:8',
-      'test012.txt:9',
-      'test012.txt:10',
-      'test012.txt:11',
-      'test012.txt:12',
-      'test012.txt:13',
-      'test012.txt:14',
-      'test012.txt:15$0',
-      'test012.txt:15$1',
-      'test012.txt:1$0',
-      'test012.txt:1$1',
-      'test012.txt:1$0',
-      'test012.txt:1$1',
-      'test012.txt:1$0',
-      'test012.txt:1$1',
-      'test012.txt:3',
-      'test012.txt:5',
-      'test012.txt:8',
-      'test012.txt:9',
-      'test012.txt:10',
-      'test012.txt:11',
-      'test012.txt:12',
-      'test012.txt:13',
-      'test012.txt:14',
-      'test012.txt:15',
-      'test012.txt:16',
-      'test012.txt:17$0',
-      'test012.txt:17$1',
-      'test012.txt:1',
-      'test012.txt:3',
-      'test012.txt:6',
-      'test012.txt:7',
-      'test012.txt:8',
-      'test012.txt:9',
-      'test012.txt:10',
-      'test012.txt:11',
-      'test012.txt:12',
-      'test012.txt:13',
-      'test012.txt:14',
-      'test012.txt:15$0',
-      'test012.txt:15$1'],
-     ['kzaNaBaFgADyAyam',
-      'tRtIyaH pAdaH vyatirekADikAraH',
-      'nApy anEkAntikaSaFkA',
-      'sarvopasaMhAravatyA vyApteH prasADanAt',
-      'nanu viparyayabADakapramANavaSAd vyAptisidDiH',
-      'tasya ca nopanyAsavArtA',
-      'tat kaTaM vyAptiH prasADitety ucyate',
-      'tad etad uparipariplivamAnataralatarabudDivilasitam',
-      'taTA hy uktam etat',
-      'kartuH sA na kriyA anyadApi',
-      'kiM tu parakriyA akriyEva vA',
-      'ata eva prakAradvaye pi kzaNaBaFgasya saFgatir avaSyam BAvas tanmAtrAnubanDa iti yAvat tac ca prasADitam ataH sADyena vyAptEva ',
-      'sA arTakriyASaktir iti ',
-      'ata eva prakAradvaye pi kzaNaBaFgasya saFgatir avaSyam BAvas tanmAtrAnubanDa iti yAvat tac ca prasADitam ataH sADyena vyAptEva ',
-      'sA arTakriyASaktir iti ',
-      'ata eva prakAradvaye pi kzaNaBaFgasya saFgatir avaSyam BAvas tanmAtrAnubanDa iti yAvat tac ca prasADitam ataH sADyena vyAptEva ',
-      'sA arTakriyASaktir iti ',
-      'ata eva prakAradvaye pi kzaNaBaFgasya saFgatir avaSyam BAvas tanmAtrAnubanDa iti yAvat tac ca prasADitam ataH sADyena vyAptEva ',
-      'sA arTakriyASaktir iti ',
-      'kzaNaBaFgADyAyam',
-      'tRtIyaH pAdaH vyatirekADikAraH',
-      'nApy anEkAntikaSaFkA',
-      'sarvopasaMhAravatyA vyApteH prasADanAt',
-      'nanu viparyayabADakapramANavaSAd vyAptisidDiH',
-      'tasya ca nopanyAsavArtA',
-      'tat kaTaM vyAptiH prasADitety ucyate',
-      'tad etad uparipariplivamAnataralatarabudDivilasitam',
-      'taTA hy uktam etat',
-      'kartuH sA na kriyA anyadApi',
-      'kiM tu parakriyA akriyEva vA',
-      'ata eva prakAradvaye pi kzaNaBaFgasya saFgatir avaSyam BAvas tanmAtrAnubanDa iti yAvat tac ca prasADitam ataH sADyena vyAptEva ',
-      'sA arTakriyASaktir iti ',
-      'kzaNaBaFgADyAyam',
-      'tRtIyaH pAdaH vyatirekADikAraH',
-      'nApy anEkAntikaSaFkA',
-      'sarvopasaMhAravatyA vyApteH prasADanAt',
-      'nanu viparyayabADakapramANavaSAd vyAptisidDiH',
-      'tasya ca nopanyAsavArtA',
-      'tat kaTaM vyAptiH prasADitety ucyate',
-      'tad etad uparipariplivamAnataralatarabudDivilasitam',
-      'taTA hy uktam etat',
-      'kartuH sA na kriyA anyadApi',
-      'kiM tu parakriyA akriyEva vA',
-      'ata eva prakAradvaye pi kzaNaBaFgasya saFgatir avaSyam BAvas tanmAtrAnubanDa iti yAvat tac ca prasADitam ataH sADyena vyAptEva ',
-      'sA arTakriyASaktir iti '])
-
-
-
 Maybe it is better to use a pandas DataFrame for this?
 https://stackoverflow.com/questions/22084338/pandas-dataframe-performance
 
@@ -331,43 +179,10 @@ import sentencepiece as spm
 import time
 
 # the Sentence Processor is defined
-sp = spm.SentencePieceProcessor(model_file='spm/skt-tag8k.model')
-
+sp = spm.SentencePieceProcessor(model_file='s
 
 translator = ctranslate2.Translator("model/",intra_threads=4, device='cuda') 
 # use device='cuda' to run on GPU. 
 # Once the translator is initialized, we can call it again and again
 # -> handy for binding into a REST api or flask app
-```
-
-
-```python
-
-   # input_lines = list of lines to be processed by sentencepiece.
-    encoded_lines = sp.encode(input_lines, out_type=str) 
-
-    ctime = time.time()
-    
-    translate_output = translator.translate_batch(encoded_lines,max_batch_size=548)
-
-
-    result_lines = {}
-    for line,segment_key in zip(translate_output,segment_keys):
-        line = sp.decode(line[0]['tokens'])
-        if "$" in segment_key:
-            segment_key_real_name = segment_key.split('$')[0]
-            if segment_key_real_name in result_lines:
-                result_lines[segment_key.split('$')[0]] += line
-            else:
-                result_lines[segment_key.split('$')[0]] = line
-        else:
-            result_lines[segment_key] = line 
-
-    result = ""
-    for segment_key in org_text_dict.keys():
-        if segment_key in result_lines:
-            result += segment_key + '\t' + org_text_dict[segment_key] + "\t" + result_lines[segment_key] + "\n"
-
-    with open(filename.replace(".txt",".tsv"),'w') as outfile:
-        outfile.write(result)
 ```
