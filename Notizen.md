@@ -94,6 +94,20 @@ for filename in os.listdir(directory):
         outfile.write(result)
 ```
 
+```python
+import ctranslate2
+import sentencepiece as spm
+import time
+
+# the Sentence Processor is defined
+sp = spm.SentencePieceProcessor(model_file='s
+
+translator = ctranslate2.Translator("model/",intra_threads=4, device='cuda') 
+# use device='cuda' to run on GPU. 
+# Once the translator is initialized, we can call it again and again
+# -> handy for binding into a REST api or flask app
+```
+
 # Code to discuss
 
 ```python
@@ -172,17 +186,3 @@ def process_filename(filename):
 Maybe it is better to use a pandas DataFrame for this?
 https://stackoverflow.com/questions/22084338/pandas-dataframe-performance
 
-
-```python
-import ctranslate2
-import sentencepiece as spm
-import time
-
-# the Sentence Processor is defined
-sp = spm.SentencePieceProcessor(model_file='s
-
-translator = ctranslate2.Translator("model/",intra_threads=4, device='cuda') 
-# use device='cuda' to run on GPU. 
-# Once the translator is initialized, we can call it again and again
-# -> handy for binding into a REST api or flask app
-```
