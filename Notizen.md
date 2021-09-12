@@ -60,6 +60,9 @@ for filename in os.listdir(directory):
                 new_file += line
             with open(new_path, "w") as output: 
                 output.write(new_file)
+
+# Code to discuss
+
 ```
 ```python
 import os
